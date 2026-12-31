@@ -11,17 +11,17 @@ All weights and `imatrix`-calibrated GGUF quantizations are hosted on [**Hugging
 | Artifact | Format / Quant | Size | Notes |
 | :--- | :---: | :---: | :--- |
 | [`model.safetensors`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/blob/main/model.safetensors) | `16-bit (fp16)` | `9.08 GB` | Standalone `v20` model (benchmarked) |
-| [`Q8_0`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/gguf/BlendAI-4B-Shader-v20-Q8_0.gguf) | `GGUF Q8_0` | `4.48 GB` | Near-lossless |
-| [`Q6_K-imat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/gguf/BlendAI-4B-Shader-v20-Q6_K-imat.gguf) | `GGUF Q6_K (imatrix)` | `3.46 GB` | High quality |
-| [`Q5_K_M-imat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/gguf/BlendAI-4B-Shader-v20-Q5_K_M-imat.gguf) | `GGUF Q5_K_M (imatrix)` | `3.09 GB` | Balanced |
-| [`Q4_K_M-imat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/gguf/BlendAI-4B-Shader-v20-Q4_K_M-imat.gguf) | `GGUF Q4_K_M (imatrix)` | `2.74 GB` | Recommended default |
-| [`IQ4_XS-imat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/gguf/BlendAI-4B-Shader-v20-IQ4_XS-imat.gguf) | `GGUF IQ4_XS (imatrix)` | `2.55 GB` | Compact 4-bit |
-| [`Q2_K-imat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/gguf/BlendAI-4B-Shader-v20-Q2_K-imat.gguf) | `GGUF Q2_K (imatrix)` | `1.97 GB` | Low-VRAM 2-bit |
-| [`IQ2_XS-imat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/gguf/BlendAI-4B-Shader-v20-IQ2_XS-imat.gguf) | `GGUF IQ2_XS (imatrix)` | `1.70 GB` | Ultra-compact 2-bit |
+| [`Q8_0`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/BlendAI-4B-Shader-v20-Q8_0.gguf) | `GGUF Q8_0` | `4.48 GB` | Near-lossless |
+| [`Q6_K-imat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/BlendAI-4B-Shader-v20-Q6_K-imat.gguf) | `GGUF Q6_K (imatrix)` | `3.46 GB` | High quality |
+| [`Q5_K_M-imat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/BlendAI-4B-Shader-v20-Q5_K_M-imat.gguf) | `GGUF Q5_K_M (imatrix)` | `3.09 GB` | Balanced |
+| [`Q4_K_M-imat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/BlendAI-4B-Shader-v20-Q4_K_M-imat.gguf) | `GGUF Q4_K_M (imatrix)` | `2.74 GB` | Recommended default |
+| [`IQ4_XS-imat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/BlendAI-4B-Shader-v20-IQ4_XS-imat.gguf) | `GGUF IQ4_XS (imatrix)` | `2.55 GB` | Compact 4-bit |
+| [`Q2_K-imat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/BlendAI-4B-Shader-v20-Q2_K-imat.gguf) | `GGUF Q2_K (imatrix)` | `1.97 GB` | Low-VRAM 2-bit |
+| [`IQ2_XS-imat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/resolve/main/BlendAI-4B-Shader-v20-IQ2_XS-imat.gguf) | `GGUF IQ2_XS (imatrix)` | `1.70 GB` | Ultra-compact 2-bit |
 | [`lora/`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/tree/main/lora) | LoRA adapters | `170 / 340 MB` | `v20_shader_lora`, `v22_clean_pro_lora` |
 | [`blendai_shader_addon.py`](blendai_shader_addon.py) | Blender 5.3 Add-on | `6.4 KB` | N-Panel UI for Ollama / vLLM / LM Studio |
 
-`gguf/` also includes [`imatrix.dat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/blob/main/gguf/imatrix.dat) (`6.28 MB`) and [`Modelfile`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/blob/main/gguf/Modelfile).
+[`imatrix.dat`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/blob/main/imatrix.dat) (`6.28 MB`) and [`Modelfile`](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader/blob/main/Modelfile).
 
 ## Benchmark
 
