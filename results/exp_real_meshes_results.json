@@ -1,0 +1,146 @@
+[
+  {
+    "id": "m01_suzanne_marble",
+    "label": "Suzanne (Subsurf) + Carrara Marble",
+    "shader_id": "s03_carrara_marble",
+    "ok": true,
+    "err": "",
+    "meta": {
+      "total_meshes": 1,
+      "shaded_meshes": 1,
+      "deleted_objs": 0,
+      "active_name": "Suzanne",
+      "mat_name": "Marble_01",
+      "nodes": 7,
+      "c_mean": 93.12,
+      "c_std": 45.26
+    },
+    "png": "/content/exp_real_renders/m01_suzanne_marble.png"
+  },
+  {
+    "id": "m02_suzanne_patina",
+    "label": "Suzanne (Subsurf) + Oxidized Copper",
+    "shader_id": "s13_oxidized_copper",
+    "ok": true,
+    "err": "",
+    "meta": {
+      "total_meshes": 1,
+      "shaded_meshes": 1,
+      "deleted_objs": 0,
+      "active_name": "Suzanne",
+      "mat_name": "PatinaMetal_01",
+      "nodes": 7,
+      "c_mean": 84.99,
+      "c_std": 43.52
+    },
+    "png": "/content/exp_real_renders/m02_suzanne_patina.png"
+  },
+  {
+    "id": "m03_fox_glb_leather",
+    "label": "Fox.glb (Imported) + Worn Leather",
+    "shader_id": "s12_worn_leather",
+    "ok": true,
+    "err": "",
+    "meta": {
+      "total_meshes": 2,
+      "shaded_meshes": 1,
+      "deleted_objs": 0,
+      "active_name": "fox",
+      "mat_name": "WornLeather_08",
+      "nodes": 7,
+      "c_mean": 86.99,
+      "c_std": 41.98
+    },
+    "png": "/content/exp_real_renders/m03_fox_glb_leather.png"
+  },
+  {
+    "id": "m04_robot_glb_scifi",
+    "label": "RobotExpressive.glb + Sci-Fi Titanium",
+    "shader_id": "s17_scifi_titanium",
+    "ok": true,
+    "err": "",
+    "meta": {
+      "total_meshes": 15,
+      "shaded_meshes": 1,
+      "deleted_objs": 0,
+      "active_name": "Torso",
+      "mat_name": "SciFiArmor_01",
+      "nodes": 6,
+      "c_mean": 98.68,
+      "c_std": 44.91
+    },
+    "png": "/content/exp_real_renders/m04_robot_glb_scifi.png"
+  },
+  {
+    "id": "m05_bevel_prop_rust",
+    "label": "Beveled Crate + Rusted Green Steel",
+    "shader_id": "s01_rusted_green_steel",
+    "ok": true,
+    "err": "",
+    "meta": {
+      "total_meshes": 1,
+      "shaded_meshes": 1,
+      "deleted_objs": 0,
+      "active_name": "CrateCore",
+      "mat_name": "RustedPaintMetal_01",
+      "nodes": 9,
+      "c_mean": 95.86,
+      "c_std": 36.36
+    },
+    "png": "/content/exp_real_renders/m05_bevel_prop_rust.png"
+  },
+  {
+    "id": "m06_pillar_brick",
+    "label": "Fluted Column + Terracotta Brick",
+    "shader_id": "s06_terracotta_brick",
+    "ok": true,
+    "err": "",
+    "meta": {
+      "total_meshes": 1,
+      "shaded_meshes": 1,
+      "deleted_objs": 0,
+      "active_name": "Cylinder",
+      "mat_name": "BrickWall_01",
+      "nodes": 8,
+      "c_mean": 109.19,
+      "c_std": 52.74
+    },
+    "png": "/content/exp_real_renders/m06_pillar_brick.png"
+  },
+  {
+    "id": "m07_boulder_lava",
+    "label": "Displaced Boulder + Basalt Lava Rock",
+    "shader_id": "s09_lava_basalt",
+    "ok": true,
+    "err": "",
+    "meta": {
+      "total_meshes": 1,
+      "shaded_meshes": 1,
+      "deleted_objs": 0,
+      "active_name": "Icosphere",
+      "mat_name": "LavaBasalt_01",
+      "nodes": 8,
+      "c_mean": 70.76,
+      "c_std": 31.82
+    },
+    "png": "/content/exp_real_renders/m07_boulder_lava.png"
+  },
+  {
+    "id": "m08_vase_oak",
+    "label": "Lathe Vase + Weathered Oak Wood",
+    "shader_id": "s04_weathered_oak",
+    "ok": true,
+    "err": "",
+    "meta": {
+      "total_meshes": 1,
+      "shaded_meshes": 1,
+      "deleted_objs": 0,
+      "active_name": "LatheVase",
+      "mat_name": "WeatheredOak_01",
+      "nodes": 7,
+      "c_mean": 100.3,
+      "c_std": 43.21
+    },
+    "png": "/content/exp_real_renders/m08_vase_oak.png"
+  }
+]

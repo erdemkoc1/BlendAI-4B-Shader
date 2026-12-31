@@ -1,0 +1,924 @@
+{
+  "stats": {
+    "total_pass": 28,
+    "total": 40,
+    "suite_a": 15,
+    "suite_a_en": 10,
+    "suite_a_tr": 5,
+    "suite_b": 6,
+    "suite_c": 7,
+    "loops": 0,
+    "elapsed_sec": 705.6
+  },
+  "results": {
+    "suite_a": [
+      {
+        "id": "s01_rusted_green_steel",
+        "lang": "en",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "RustedPaint_21",
+          "nodes": 7,
+          "links": 8,
+          "proc_nodes": [
+            "TEX_NOISE"
+          ],
+          "bsdf_linked": [
+            "Base Color",
+            "Roughness",
+            "Normal"
+          ],
+          "c_mean": 119.07,
+          "c_std": 31.45
+        },
+        "png": "/content/v21_balls_renders/s01_rusted_green_steel.png"
+      },
+      {
+        "id": "s02_wet_asphalt",
+        "lang": "en",
+        "ok": false,
+        "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_pro_40.py\", line 327, in _blender_sub_all\n    exec(compile(it[\"code\"], f\"<{it['id']}>\", \"exec\"), {}, {})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<s02_wet_asphalt>\", line 49, in <module>\nKeyError: 'bpy_prop_collection[key]: key \"Sheen Scale\" not found'\n",
+        "meta": {},
+        "png": ""
+      },
+      {
+        "id": "s03_carrara_marble",
+        "lang": "en",
+        "ok": false,
+        "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_pro_40.py\", line 327, in _blender_sub_all\n    exec(compile(it[\"code\"], f\"<{it['id']}>\", \"exec\"), {}, {})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<s03_carrara_marble>\", line 19, in <module>\nKeyError: 'bpy_prop_collection[key]: key \"Profile\" not found'\n",
+        "meta": {},
+        "png": ""
+      },
+      {
+        "id": "s04_weathered_oak",
+        "lang": "en",
+        "ok": false,
+        "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_pro_40.py\", line 327, in _blender_sub_all\n    exec(compile(it[\"code\"], f\"<{it['id']}>\", \"exec\"), {}, {})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<s04_weathered_oak>\", line 30, in <module>\nRuntimeError: Error: Node type ShaderNodeTexSeam undefined\n\n",
+        "meta": {},
+        "png": ""
+      },
+      {
+        "id": "s05_mossy_granite",
+        "lang": "en",
+        "ok": false,
+        "err": "ShaderNodeMix RGBA bug: used FLOAT inputs[2]/[3] instead of RGBA inputs[6]/[7]",
+        "meta": {},
+        "png": ""
+      },
+      {
+        "id": "s06_terracotta_brick",
+        "lang": "en",
+        "ok": false,
+        "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_pro_40.py\", line 327, in _blender_sub_all\n    exec(compile(it[\"code\"], f\"<{it['id']}>\", \"exec\"), {}, {})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<s06_terracotta_brick>\", line 16, in <module>\nKeyError: 'bpy_prop_collection[key]: key \"Brick\" not found'\n",
+        "meta": {},
+        "png": ""
+      },
+      {
+        "id": "s07_carbon_fiber",
+        "lang": "en",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "CarbonFiber_12",
+          "nodes": 8,
+          "links": 9,
+          "proc_nodes": [
+            "TEX_WAVE"
+          ],
+          "bsdf_linked": [
+            "Base Color",
+            "Roughness",
+            "Normal"
+          ],
+          "c_mean": 71.02,
+          "c_std": 42.88
+        },
+        "png": "/content/v21_balls_renders/s07_carbon_fiber.png"
+      },
+      {
+        "id": "s08_frosted_glass",
+        "lang": "en",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "FrostedGlass_3D",
+          "nodes": 6,
+          "links": 6,
+          "proc_nodes": [
+            "TEX_NOISE"
+          ],
+          "bsdf_linked": [
+            "Roughness",
+            "Normal"
+          ],
+          "c_mean": 114.06,
+          "c_std": 25.1
+        },
+        "png": "/content/v21_balls_renders/s08_frosted_glass.png"
+      },
+      {
+        "id": "s09_lava_basalt",
+        "lang": "en",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "LavaBasalt_21",
+          "nodes": 8,
+          "links": 8,
+          "proc_nodes": [
+            "TEX_NOISE",
+            "TEX_VORONOI"
+          ],
+          "bsdf_linked": [
+            "Base Color",
+            "Normal"
+          ],
+          "c_mean": 102.09,
+          "c_std": 43.3
+        },
+        "png": "/content/v21_balls_renders/s09_lava_basalt.png"
+      },
+      {
+        "id": "s10_iridescent_paint",
+        "lang": "en",
+        "ok": false,
+        "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_pro_40.py\", line 327, in _blender_sub_all\n    exec(compile(it[\"code\"], f\"<{it['id']}>\", \"exec\"), {}, {})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<s10_iridescent_paint>\", line 19, in <module>\nRuntimeError: Error: Node type ShaderNodeTexVoronoiFlare undefined\n\n",
+        "meta": {},
+        "png": ""
+      },
+      {
+        "id": "s11_jade_stone",
+        "lang": "en",
+        "ok": false,
+        "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_pro_40.py\", line 327, in _blender_sub_all\n    exec(compile(it[\"code\"], f\"<{it['id']}>\", \"exec\"), {}, {})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<s11_jade_stone>\", line 15, in <module>\nRuntimeError: Error: Node type ShaderNodeTexSeamlessRepeat undefined\n\n",
+        "meta": {},
+        "png": ""
+      },
+      {
+        "id": "s12_worn_leather",
+        "lang": "en",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "DistressedLeather_2024",
+          "nodes": 8,
+          "links": 9,
+          "proc_nodes": [
+            "TEX_NOISE",
+            "TEX_VORONOI"
+          ],
+          "bsdf_linked": [
+            "Base Color",
+            "Roughness",
+            "Normal"
+          ],
+          "c_mean": 105.24,
+          "c_std": 28.22
+        },
+        "png": "/content/v21_balls_renders/s12_worn_leather.png"
+      },
+      {
+        "id": "s13_oxidized_copper",
+        "lang": "en",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "OxidizedCopper_2",
+          "nodes": 8,
+          "links": 8,
+          "proc_nodes": [
+            "TEX_NOISE",
+            "TEX_VORONOI"
+          ],
+          "bsdf_linked": [
+            "Base Color",
+            "Normal"
+          ],
+          "c_mean": 119.92,
+          "c_std": 42.61
+        },
+        "png": "/content/v21_balls_renders/s13_oxidized_copper.png"
+      },
+      {
+        "id": "s14_cracked_clay",
+        "lang": "en",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "CrackedClay_21",
+          "nodes": 7,
+          "links": 7,
+          "proc_nodes": [
+            "TEX_VORONOI"
+          ],
+          "bsdf_linked": [
+            "Base Color",
+            "Normal"
+          ],
+          "c_mean": 134.79,
+          "c_std": 32.28
+        },
+        "png": "/content/v21_balls_renders/s14_cracked_clay.png"
+      },
+      {
+        "id": "s15_brushed_gold",
+        "lang": "en",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "BrushedMetal_1",
+          "nodes": 7,
+          "links": 7,
+          "proc_nodes": [
+            "TEX_NOISE"
+          ],
+          "bsdf_linked": [
+            "Roughness",
+            "Normal"
+          ],
+          "c_mean": 106.97,
+          "c_std": 57.65
+        },
+        "png": "/content/v21_balls_renders/s15_brushed_gold.png"
+      },
+      {
+        "id": "s16_glacier_ice",
+        "lang": "en",
+        "ok": false,
+        "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_pro_40.py\", line 327, in _blender_sub_all\n    exec(compile(it[\"code\"], f\"<{it['id']}>\", \"exec\"), {}, {})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<s16_glacier_ice>\", line 41, in <module>\nKeyError: 'bpy_prop_collection[key]: key \"Fac\" not found'\n",
+        "meta": {},
+        "png": ""
+      },
+      {
+        "id": "s17_scifi_titanium",
+        "lang": "en",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "SciFiArmor_6",
+          "nodes": 7,
+          "links": 7,
+          "proc_nodes": [
+            "TEX_VORONOI"
+          ],
+          "bsdf_linked": [
+            "Normal",
+            "Emission Color"
+          ],
+          "c_mean": 240.19,
+          "c_std": 14.16
+        },
+        "png": "/content/v21_balls_renders/s17_scifi_titanium.png"
+      },
+      {
+        "id": "s18_beeswax_candle",
+        "lang": "en",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "WaxCandle_1",
+          "nodes": 8,
+          "links": 9,
+          "proc_nodes": [
+            "TEX_NOISE",
+            "TEX_VORONOI"
+          ],
+          "bsdf_linked": [
+            "Base Color",
+            "Roughness",
+            "Normal"
+          ],
+          "c_mean": 164.02,
+          "c_std": 24.27
+        },
+        "png": "/content/v21_balls_renders/s18_beeswax_candle.png"
+      },
+      {
+        "id": "s19_tr_pasli_kirmizi",
+        "lang": "tr",
+        "ok": false,
+        "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_pro_40.py\", line 327, in _blender_sub_all\n    exec(compile(it[\"code\"], f\"<{it['id']}>\", \"exec\"), {}, {})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<s19_tr_pasli_kirmizi>\", line 36, in <module>\nKeyError: 'bpy_prop_collection[key]: key \"Vector\" not found'\n",
+        "meta": {},
+        "png": ""
+      },
+      {
+        "id": "s20_tr_islak_asfalt",
+        "lang": "tr",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "WetAsphalt_53",
+          "nodes": 7,
+          "links": 8,
+          "proc_nodes": [
+            "TEX_NOISE"
+          ],
+          "bsdf_linked": [
+            "Base Color",
+            "Roughness",
+            "Normal"
+          ],
+          "c_mean": 122.91,
+          "c_std": 26.45
+        },
+        "png": "/content/v21_balls_renders/s20_tr_islak_asfalt.png"
+      },
+      {
+        "id": "s21_tr_altin_mermer",
+        "lang": "tr",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "VeinMarble_53",
+          "nodes": 9,
+          "links": 10,
+          "proc_nodes": [
+            "TEX_NOISE"
+          ],
+          "bsdf_linked": [
+            "Base Color",
+            "Roughness",
+            "Normal"
+          ],
+          "c_mean": 177.8,
+          "c_std": 22.16
+        },
+        "png": "/content/v21_balls_renders/s21_tr_altin_mermer.png"
+      },
+      {
+        "id": "s22_tr_yosunlu_tas",
+        "lang": "tr",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "MossStone_2",
+          "nodes": 7,
+          "links": 7,
+          "proc_nodes": [
+            "TEX_NOISE"
+          ],
+          "bsdf_linked": [
+            "Base Color",
+            "Normal"
+          ],
+          "c_mean": 155.31,
+          "c_std": 17.45
+        },
+        "png": "/content/v21_balls_renders/s22_tr_yosunlu_tas.png"
+      },
+      {
+        "id": "s23_tr_lav_kaya",
+        "lang": "tr",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "LavaBasalt_53",
+          "nodes": 8,
+          "links": 8,
+          "proc_nodes": [
+            "TEX_NOISE",
+            "TEX_VORONOI"
+          ],
+          "bsdf_linked": [
+            "Normal",
+            "Emission Color"
+          ],
+          "c_mean": 143.95,
+          "c_std": 75.81
+        },
+        "png": "/content/v21_balls_renders/s23_tr_lav_kaya.png"
+      },
+      {
+        "id": "s24_tr_fircali_celik",
+        "lang": "tr",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "mat_name": "StainlessSteel_1",
+          "nodes": 8,
+          "links": 8,
+          "proc_nodes": [
+            "TEX_NOISE",
+            "TEX_VORONOI"
+          ],
+          "bsdf_linked": [
+            "Base Color",
+            "Normal"
+          ],
+          "c_mean": 102.11,
+          "c_std": 56.57
+        },
+        "png": "/content/v21_balls_renders/s24_tr_fircali_celik.png"
+      }
+    ],
+    "suite_b": [
+      {
+        "id": "m01_suzanne_marble",
+        "label": "Suzanne (Subsurf) + Carrara Marble",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "total_meshes": 1,
+          "shaded_meshes": 1,
+          "deleted_objs": 0,
+          "nodes": 6,
+          "used_uv": false,
+          "c_mean": 123.51,
+          "c_std": 61.08
+        },
+        "png": "/content/v21_real_renders/m01_suzanne_marble.png"
+      },
+      {
+        "id": "m02_suzanne_patina",
+        "label": "Suzanne (Subsurf) + Oxidized Copper",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "total_meshes": 1,
+          "shaded_meshes": 1,
+          "deleted_objs": 0,
+          "nodes": 8,
+          "used_uv": false,
+          "c_mean": 81.9,
+          "c_std": 42.52
+        },
+        "png": "/content/v21_real_renders/m02_suzanne_patina.png"
+      },
+      {
+        "id": "m03_fox_glb_leather",
+        "label": "Fox.glb + Worn Leather",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "total_meshes": 2,
+          "shaded_meshes": 1,
+          "deleted_objs": 0,
+          "nodes": 8,
+          "used_uv": false,
+          "c_mean": 91.81,
+          "c_std": 43.45
+        },
+        "png": "/content/v21_real_renders/m03_fox_glb_leather.png"
+      },
+      {
+        "id": "m04_robot_glb_scifi",
+        "label": "RobotExpressive.glb (15 parts) + SciFi",
+        "ok": false,
+        "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_pro_40.py\", line 364, in _blender_sub_all\n    exec(compile(it[\"code\"], f\"<{it['id']}>\", \"exec\"), {}, {})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<m04_robot_glb_scifi>\", line 33, in <module>\nKeyError: 'bpy_prop_collection[key]: key \"Color\" not found'\n",
+        "meta": {},
+        "png": ""
+      },
+      {
+        "id": "m05_bevel_prop_rust",
+        "label": "Beveled Crate + Rusted Green Steel",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "total_meshes": 1,
+          "shaded_meshes": 1,
+          "deleted_objs": 0,
+          "nodes": 7,
+          "used_uv": false,
+          "c_mean": 122.21,
+          "c_std": 23.69
+        },
+        "png": "/content/v21_real_renders/m05_bevel_prop_rust.png"
+      },
+      {
+        "id": "m06_pillar_brick",
+        "label": "Fluted Column (UV) + Terracotta Brick",
+        "ok": false,
+        "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_pro_40.py\", line 364, in _blender_sub_all\n    exec(compile(it[\"code\"], f\"<{it['id']}>\", \"exec\"), {}, {})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<m06_pillar_brick>\", line 30, in <module>\nKeyError: 'bpy_prop_collection[key]: key \"Mortar\" not found'\n",
+        "meta": {},
+        "png": ""
+      },
+      {
+        "id": "m07_boulder_lava",
+        "label": "Displaced Boulder + Basalt Lava Rock",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "total_meshes": 1,
+          "shaded_meshes": 1,
+          "deleted_objs": 0,
+          "nodes": 8,
+          "used_uv": false,
+          "c_mean": 123.96,
+          "c_std": 71.54
+        },
+        "png": "/content/v21_real_renders/m07_boulder_lava.png"
+      },
+      {
+        "id": "m08_vase_oak",
+        "label": "Lathe Vase + Weathered Oak Wood",
+        "ok": true,
+        "err": "",
+        "meta": {
+          "total_meshes": 1,
+          "shaded_meshes": 1,
+          "deleted_objs": 0,
+          "nodes": 9,
+          "used_uv": false,
+          "c_mean": 116.08,
+          "c_std": 50.8
+        },
+        "png": "/content/v21_real_renders/m08_vase_oak.png"
+      }
+    ],
+    "suite_c": [
+      {
+        "id": "l01_make_rougher_metallic",
+        "kind": "edit",
+        "ok": true,
+        "err": ""
+      },
+      {
+        "id": "l02_add_wet_clearcoat",
+        "kind": "edit",
+        "ok": true,
+        "err": ""
+      },
+      {
+        "id": "l03_tr_mat_koyu",
+        "kind": "edit",
+        "ok": true,
+        "err": ""
+      },
+      {
+        "id": "l04_add_bump_existing",
+        "kind": "edit",
+        "ok": true,
+        "err": ""
+      },
+      {
+        "id": "l05_studio_3point",
+        "kind": "light",
+        "ok": true,
+        "err": ""
+      },
+      {
+        "id": "l06_dramatic_rim",
+        "kind": "light",
+        "ok": true,
+        "err": ""
+      },
+      {
+        "id": "l07_golden_hour_sky",
+        "kind": "light",
+        "ok": false,
+        "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_pro_40.py\", line 410, in _blender_sub_all\n    exec(compile(it[\"code\"], f\"<{it['id']}:code>\", \"exec\"), ns, ns)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<l07_golden_hour_sky:code>\", line 17, in <module>\nAttributeError: 'World' object has no attribute 'lookdev_type'\n"
+      },
+      {
+        "id": "l08_tr_studyo_isik",
+        "kind": "light",
+        "ok": true,
+        "err": ""
+      }
+    ]
+  },
+  "generated": {
+    "suite_a": [
+      {
+        "s": "a",
+        "id": "s01_rusted_green_steel",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for rusted green painted industrial steel with chipped edges and subtle metallic wear.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='RustedPaint_21')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 8.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].color = (0.12, 0.38, 0.16, 1.0)\nramp.color_ramp.elements[1].color = (0.34, 0.34, 0.14, 1.0)\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.20\nmap_r.inputs['To Max'].default_value = 0.42\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.38\nbump.inputs['Distance'].default_value = 0.008\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Metallic'].default_value = 0.22\nbsdf.inputs['Coat Weight'].default_value = 0.20\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s02_wet_asphalt",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for wet rainy asphalt with glossy puddles, rough gravel micro-bump, and dark damp color variation.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='WetAsphalt_21')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\npuddle = nodes.new('ShaderNodeTexNoise')\npuddle.inputs['Scale'].default_value = 4.86\npuddle.inputs['Detail'].default_value = 6.0\n\ngravel = nodes.new('ShaderNodeTexNoise')\ngravel.inputs['Scale'].default_value = 42.0\ngravel.inputs['Detail'].default_value = 12.0\ngravel.inputs['Roughness'].default_value = 0.72\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.08, 0.09, 0.10, 1.0)\nmix_c.inputs[7].default_value = (0.16, 0.17, 0.19, 1.0)\n\nmix_r = nodes.new('ShaderNodeMix')\nmix_r.data_type = 'FLOAT'\nmix_r.inputs[2].default_value = 0.10\nmix_r.inputs[3].default_value = 0.38\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.44\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.56\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.35\nbump.inputs['Distance'].default_value = 0.008\n\nlinks.new(tc.outputs['Object'], puddle.inputs['Vector'])\nlinks.new(tc.outputs['Object'], gravel.inputs['Vector'])\nlinks.new(puddle.outputs['Fac'], mix_c.inputs[0])\nlinks.new(puddle.outputs['Fac'], mix_r.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(mix_r.outputs[0], bsdf.inputs['Roughness'])\nlinks.new(gravel.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nlinks.new(ramp.outputs['Color'], bsdf.inputs['Coat Weight'])\nbsdf.inputs['Sheen Scale'].default_value = 0.22\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s03_carrara_marble",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for polished white Carrara marble with wavy dark grey mineral veins and subtle clearcoat.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='Marble_Stone')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 24.0\nnoise.inputs['Detail'].default_value = 7.0\nnoise.inputs['Roughness'].default_value = 0.6\n\nwave = nodes.new('ShaderNodeTexWave')\nwave.inputs['Scale'].default_value = 4.0\nwave.inputs['Distortion'].default_value = 0.35\nwave.inputs['Profile'].default_value = 10.0\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.22\nmap_r.inputs['To Max'].default_value = 0.38\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.18\nbump.inputs['Distance'].default_value = 0.008\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(tc.outputs['Object'], wave.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Base Color'])\nlinks.new(wave.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Base Color'].default_value = (0.94, 0.935, 0.93, 1.0)\nbsdf.inputs['Roughness'].default_value = 0.06\nbsdf.inputs['Coat Weight'].default_value = 0.25\nbsdf.inputs['Coat Roughness'].default_value = 0.08\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s04_weathered_oak",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for aged weathered oak wood planks with directional grain bump and warm muted brown variation.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='WoodPlank_1')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nmp = nodes.new('ShaderNodeMapping')\nmp.inputs['Scale'].default_value = (1.0, 14.0, 1.0)\n\nwave = nodes.new('ShaderNodeTexWave')\nwave.wave_type = 'RINGS'\nwave.inputs['Scale'].default_value = 3.0\nwave.inputs['Distortion'].default_value = 6.0\nwave.inputs['Detail'].default_value = 7.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.18\nramp.color_ramp.elements[0].color = (0.38, 0.22, 0.11, 1.0)\nramp.color_ramp.elements[1].position = 0.84\nramp.color_ramp.elements[1].color = (0.68, 0.42, 0.22, 1.0)\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 30.0\nnoise.inputs['Detail'].default_value = 6.0\n\nseam = nodes.new('ShaderNodeTexSeam')\nseam.inputs['Scale'].default_value = 4.0\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.38\nmap_r.inputs['To Max'].default_value = 0.76\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.36\nbump.inputs['Distance'].default_value = 0.012\n\nlinks.new(tc.outputs['Object'], mp.inputs['Vector'])\nlinks.new(mp.outputs['Vector'], wave.inputs['Vector'])\nlinks.new(mp.outputs['Vector'], seam.inputs['Vector'])\nlinks.new(wave.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])\nlinks.new(seam.outputs['Seam'], map_r.inputs['Image'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(wave.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Coat Weight'].default_value = 0.12\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s05_mossy_granite",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for a moss-covered dark granite boulder blending rough wet rock with patchy green moss.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='MossGranite_21')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 11.0\n\nrock_ramp = nodes.new('ShaderNodeValToRGB')\nrock_ramp.color_ramp.elements[0].position = 0.4\nrock_ramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nrock_ramp.color_ramp.elements[1].position = 0.65\nrock_ramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmoss_ramp = nodes.new('ShaderNodeValToRGB')\nmoss_ramp.color_ramp.elements[0].position = 0.0\nmoss_ramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nmoss_ramp.color_ramp.elements[1].position = 0.30\nmoss_ramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_m = nodes.new('ShaderNodeMix')\nmix_m.data_type = 'RGBA'\nmix_m.inputs[6].default_value = (0.14, 0.38, 0.12, 1.0)\nmix_m.inputs[7].default_value = (0.04, 0.12, 0.03, 1.0)\n\nmix_r = nodes.new('ShaderNodeMix')\nmix_r.data_type = 'FLOAT'\nmix_r.inputs[2].default_value = 0.78\nmix_r.inputs[3].default_value = 0.94\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.68\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], rock_ramp.inputs['Fac'])\nlinks.new(noise.outputs['Fac'], moss_ramp.inputs['Fac'])\nlinks.new(rock_ramp.outputs['Color'], mix_m.inputs[0])\nlinks.new(moss_ramp.outputs['Color'], mix_m.inputs[2])\nlinks.new(mix_m.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(mix_r.outputs[0], bsdf.inputs['Roughness'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s06_terracotta_brick",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for a terracotta red brick wall with recessed rough light grey mortar and brick color jitter.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='BrickWall_2024')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nbrick = nodes.new('ShaderNodeTexBrick')\nbrick.inputs['Scale'].default_value = 5.3\nbrick.inputs['Mortar Size'].default_value = 0.03\nbrick.inputs['Mortar Smooth'].default_value = 0.15\nbrick.inputs['Mortar'].default_value = (0.72, 0.74, 0.78, 1.0)\nbrick.inputs['Brick'].default_value = (0.76, 0.26, 0.18, 1.0)\nbrick.inputs['Scale'].default_value = 6.7\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 26.0\nnoise.inputs['Detail'].default_value = 8.0\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.68, 0.58, 0.44, 1.0)\nmix_c.inputs[7].default_value = (0.86, 0.78, 0.70, 1.0)\n\nmix_w = nodes.new('ShaderNodeMix')\nmix_w.data_type = 'FLOAT'\nmix_w.inputs[2].default_value = 0.14\nmix_w.inputs[3].default_value = 0.26\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.40\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['UV'], brick.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(brick.outputs['Color'], mix_c.inputs[0])\nlinks.new(noise.outputs['Fac'], mix_w.inputs[0])\nlinks.new(mix_w.outputs[0], mix_c.inputs[2])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(mix_w.outputs[0], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s07_carbon_fiber",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for clearcoated diagonal woven carbon fiber with crisp glossy sheen and weave bump.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='CarbonFiber_12')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nmp = nodes.new('ShaderNodeMapping')\nmp.inputs['Rotation'].default_value = (0.0, 0.0, 0.785)\n\nwave = nodes.new('ShaderNodeTexWave')\nwave.wave_type = 'BANDS'\nwave.bands_direction = 'DIAGONAL'\nwave.wave_profile = 'SIN'\nwave.inputs['Scale'].default_value = 3.0\nwave.inputs['Distortion'].default_value = 18.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.05, 0.055, 0.06, 1.0)\nramp.color_ramp.elements[1].position = 0.2\nramp.color_ramp.elements[1].color = (0.14, 0.145, 0.15, 1.0)\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.08\nmap_r.inputs['To Max'].default_value = 0.24\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.04\nbump.inputs['Distance'].default_value = 0.005\n\nlinks.new(tc.outputs['UV'], mp.inputs['Vector'])\nlinks.new(mp.outputs['Vector'], wave.inputs['Vector'])\nlinks.new(wave.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])\nlinks.new(wave.outputs['Fac'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(wave.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Coat Weight'].default_value = 0.85\nbsdf.inputs['Coat Roughness'].default_value = 0.04\nbsdf.inputs['Metallic'].default_value = 0.65\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s08_frosted_glass",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for frosted hammered privacy glass with rippled refractive distortion and soft roughness variation.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='FrostedGlass_3D')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 7.0\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.14\nmap_r.inputs['To Max'].default_value = 0.34\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.38\nbump.inputs['Distance'].default_value = 0.01\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Base Color'].default_value = (0.82, 0.86, 0.92, 1.0)\nbsdf.inputs['Transmission Weight'].default_value = 0.95\nbsdf.inputs['IOR'].default_value = 1.50\nbsdf.inputs['Coat Weight'].default_value = 0.20\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s09_lava_basalt",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for cracked basalt lava rock with glowing orange magma seams running between dark rough plates.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='LavaBasalt_21')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 4.68\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 16.0\nnoise.inputs['Detail'].default_value = 7.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (1.0, 0.96, 0.32, 1.0)\nramp.color_ramp.elements[1].position = 0.10\nramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.08, 0.05, 0.04, 1.0)\nmix_c.inputs[7].default_value = (0.90, 0.76, 0.50, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.75\nbump.inputs['Distance'].default_value = 0.025\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Roughness'].default_value = 0.86\nbsdf.inputs['Coat Weight'].default_value = 0.20\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s10_iridescent_paint",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for iridescent purple-teal pearlescent car paint with thick glossy clearcoat and viewing-angle shift.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='PearlCarPaint_1')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nlw = nodes.new('ShaderNodeLayerWeight')\nlw.inputs['Blend'].default_value = 0.42\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.28, 0.04, 0.48, 1.0)\nmix_c.inputs[7].default_value = (0.06, 0.46, 0.44, 1.0)\n\nflare = nodes.new('ShaderNodeTexVoronoiFlare')\nflare.inputs['Scale'].default_value = 180.0\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.14\nmap_r.inputs['To Max'].default_value = 0.28\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.04\nbump.inputs['Distance'].default_value = 0.004\n\nlinks.new(tc.outputs['Object'], flare.inputs['Vector'])\nlinks.new(lw.outputs['Facing'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(flare.outputs['Distance'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(flare.outputs['Distance'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Coat Weight'].default_value = 1.0\nbsdf.inputs['Coat Roughness'].default_value = 0.03\nbsdf.inputs['IOR'].default_value = 1.52\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s11_jade_stone",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for translucent green jade stone with cloudy internal veins and soft waxy subsurface glow.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='JadeStone_2')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 6.8\nnoise.inputs['Detail'].default_value = 6.0\n\nseam = nodes.new('ShaderNodeTexSeamlessRepeat')\nseam.inputs['Scale'].default_value = 6.0\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.18\nmap_r.inputs['To Max'].default_value = 0.36\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.18\nbump.inputs['Distance'].default_value = 0.01\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(tc.outputs['Object'], seam.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(seam.outputs['Seam'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Base Color'].default_value = (0.16, 0.58, 0.28, 1.0)\nbsdf.inputs['Subsurface Weight'].default_value = 0.85\nbsdf.inputs['Subsurface Scale'].default_value = 0.28\nbsdf.inputs['IOR'].default_value = 1.46\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s12_worn_leather",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for worn brown distressed leather with fine pebbled cell bump and lighter rubbed highlights.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='DistressedLeather_2024')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'F1'\nvor.inputs['Scale'].default_value = 18.7\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 6.0\nnoise.inputs['Detail'].default_value = 7.0\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.14, 0.07, 0.035, 1.0)\nmix_c.inputs[7].default_value = (0.38, 0.21, 0.11, 1.0)\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.38\nmap_r.inputs['To Max'].default_value = 0.74\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.36\nbump.inputs['Distance'].default_value = 0.008\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(vor.outputs['Distance'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(vor.outputs['Distance'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Sheen Weight'].default_value = 0.22\nbsdf.inputs['Sheen Tint'].default_value = (0.85, 0.65, 0.45, 1.0)\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s13_oxidized_copper",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for oxidized copper metal with turquoise verdigris patina gathering inside crevices.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='OxidizedCopper_2')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 5.67\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 7.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.12\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_em = nodes.new('ShaderNodeMix')\nmix_em.data_type = 'RGBA'\nmix_em.inputs[6].default_value = (0.08, 0.01, 0.04, 1.0)\nmix_em.inputs[7].default_value = (0.16, 0.68, 0.62, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.55\nbump.inputs['Distance'].default_value = 0.025\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_em.inputs[0])\nlinks.new(mix_em.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Metallic'].default_value = 0.82\nbsdf.inputs['Roughness'].default_value = 0.70\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s14_cracked_clay",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for cracked dry desert clay mud with Voronoi fracture grooves and dusty matte roughness.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='CrackedClay_21')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 6.7\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.10\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.14, 0.09, 0.055, 1.0)\nmix_c.inputs[7].default_value = (0.62, 0.46, 0.30, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.65\nbump.inputs['Distance'].default_value = 0.025\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(ramp.outputs['Color'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Roughness'].default_value = 0.82\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s15_brushed_gold",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for brushed satin gold metal with fine horizontal anisotropic-like streak bump and warm sheen.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='BrushedMetal_1')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nmp = nodes.new('ShaderNodeMapping')\nmp.inputs['Scale'].default_value = (3.0, 14.0, 3.0)\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 9.0\nnoise.inputs['Detail'].default_value = 10.0\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.16\nmap_r.inputs['To Max'].default_value = 0.36\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.08\nbump.inputs['Distance'].default_value = 0.003\n\nlinks.new(tc.outputs['Object'], mp.inputs['Vector'])\nlinks.new(mp.outputs['Vector'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Base Color'].default_value = (0.98, 0.74, 0.24, 1.0)\nbsdf.inputs['Metallic'].default_value = 1.0\nbsdf.inputs['Sheen Weight'].default_value = 0.35\nbsdf.inputs['Sheen Tint'].default_value = (0.95, 0.85, 0.65, 1.0)\nbsdf.inputs['Coat Weight'].default_value = 0.15\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s16_glacier_ice",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for blue glacier ice with internal fracture lines, frosted patches, and glassy transmission.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='GlacierIce_2024')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 4.68\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 16.0\nnoise.inputs['Detail'].default_value = 7.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.10\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_col = nodes.new('ShaderNodeMix')\nmix_col.data_type = 'RGBA'\nmix_col.inputs[6].default_value = (0.48, 0.82, 0.96, 1.0) # Clear ice\nmix_col.inputs[7].default_value = (0.08, 0.24, 0.32, 1.0) # Deep shadow\n\nmix_r = nodes.new('ShaderNodeMix')\nmix_r.data_type = 'FLOAT'\nmix_r.inputs[2].default_value = 0.84\nmix_r.inputs[3].default_value = 0.26\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.38\nbump.inputs['Distance'].default_value = 0.015\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(vor.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_col.inputs[0])\nlinks.new(ramp.outputs['Color'], mix_r.inputs[0])\nlinks.new(mix_col.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(mix_r.outputs[0], bsdf.inputs['Roughness'])\nlinks.new(vor.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Transmission Weight'].default_value = 0.88\nbsdf.inputs['IOR'].default_value = 1.31\nbsdf.inputs['Coat Weight'].default_value = 0.30\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s17_scifi_titanium",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for sci-fi dark titanium hex-panel armor with thin cyan glowing energy seams.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='SciFiArmor_6')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 5.67\n\nseam_ramp = nodes.new('ShaderNodeValToRGB')\nseam_ramp.color_ramp.elements[0].position = 0.0\nseam_ramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nseam_ramp.color_ramp.elements[1].position = 0.05\nseam_ramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nem_mix = nodes.new('ShaderNodeMix')\nem_mix.data_type = 'RGBA'\nem_mix.inputs[6].default_value = (0.0, 0.0, 0.0, 1.0)\nem_mix.inputs[7].default_value = (0.0, 1.0, 1.0, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.40\nbump.inputs['Distance'].default_value = 0.015\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], seam_ramp.inputs['Fac'])\nlinks.new(seam_ramp.outputs['Color'], em_mix.inputs[0])\nlinks.new(em_mix.outputs[2], bsdf.inputs['Emission Color'])\nlinks.new(vor.outputs['Distance'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Base Color'].default_value = (0.08, 0.09, 0.11, 1.0)\nbsdf.inputs['Metallic'].default_value = 0.92\nbsdf.inputs['Roughness'].default_value = 0.30\nbsdf.inputs['Emission Strength'].default_value = 12.0\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s18_beeswax_candle",
+        "lang": "en",
+        "prompt": "Create a procedural Blender 5.3 shader for warm golden beeswax candle material with soft subsurface scattering and smooth waxy bump.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='WaxCandle_1')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'F1'\nvor.inputs['Scale'].default_value = 11.7\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 6.0\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.96, 0.74, 0.38, 1.0)\nmix_c.inputs[7].default_value = (0.78, 0.52, 0.26, 1.0)\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.38\nmap_r.inputs['To Max'].default_value = 0.72\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.06\nbump.inputs['Distance'].default_value = 0.004\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(vor.outputs['Distance'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(vor.outputs['Distance'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Subsurface Weight'].default_value = 0.72\nbsdf.inputs['Subsurface Scale'].default_value = 0.08\nbsdf.inputs['IOR'].default_value = 1.46\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s19_tr_pasli_kirmizi",
+        "lang": "tr",
+        "prompt": "Blender 5.3 için paslanmış ve kenarları soyulmuş eski kırmızı metal boyası prosedürel PBR materyali oluştur.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='RustedMetal_21')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 5.67\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.10\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_col = nodes.new('ShaderNodeMix')\nmix_col.data_type = 'RGBA'\nmix_col.inputs[6].default_value = (0.38, 0.06, 0.035, 1.0)\nmix_col.inputs[7].default_value = (0.96, 0.94, 0.88, 1.0)\n\nmix_r = nodes.new('ShaderNodeMix')\nmix_r.data_type = 'FLOAT'\nmix_r.inputs[2].default_value = 0.04\nmix_r.inputs[3].default_value = 0.82\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.45\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], ramp.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], mix_r.inputs[0])\nlinks.new(ramp.outputs['Color'], mix_col.inputs[0])\nlinks.new(mix_r.outputs[0], bsdf.inputs['Roughness'])\nlinks.new(mix_col.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(vor.outputs['Distance'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Metallic'].default_value = 0.75\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s20_tr_islak_asfalt",
+        "lang": "tr",
+        "prompt": "Blender 5.3 için yağmurdan ıslanmış, yer yer parlak su birikintili pürüzlü asfalt materyali yap.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='WetAsphalt_53')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 11.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].color = (0.1, 0.12, 0.13, 1.0)\nramp.color_ramp.elements[1].color = (0.34, 0.36, 0.38, 1.0)\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.22\nmap_r.inputs['To Max'].default_value = 0.42\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.58\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Coat Weight'].default_value = 0.35\nbsdf.inputs['Coat Roughness'].default_value = 0.40\nbsdf.inputs['Metallic'].default_value = 0.15\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s21_tr_altin_mermer",
+        "lang": "tr",
+        "prompt": "Blender 5.3 için ince altın damarlı parlak siyah mermer prosedürel materyali oluştur.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='VeinMarble_53')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nmp = nodes.new('ShaderNodeMapping')\nmp.inputs['Scale'].default_value = (1.0, 31.7, 1.0)\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 9.0\nnoise.inputs['Detail'].default_value = 10.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.12\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.04, 0.035, 0.03, 1.0)\nmix_c.inputs[7].default_value = (0.96, 0.94, 0.92, 1.0)\n\nmix_m = nodes.new('ShaderNodeMix')\nmix_m.data_type = 'FLOAT'\nmix_m.inputs[2].default_value = 0.70\nmix_m.inputs[3].default_value = 0.35\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.15\nbump.inputs['Distance'].default_value = 0.008\n\nlinks.new(tc.outputs['Object'], mp.inputs['Vector'])\nlinks.new(mp.outputs['Vector'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(ramp.outputs['Color'], mix_m.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(mix_m.outputs[0], bsdf.inputs['Roughness'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Metallic'].default_value = 0.40\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s22_tr_yosunlu_tas",
+        "lang": "tr",
+        "prompt": "Blender 5.3 için yosun tutmuş ıslak gri taş duvar materyali oluştur; taş pürüzü ve yosun renk geçişi olsun.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='MossStone_2')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 11.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].color = (0.16, 0.68, 0.42, 1.0)\nramp.color_ramp.elements[1].color = (0.38, 0.38, 0.32, 1.0)\n\nmix_em = nodes.new('ShaderNodeMix')\nmix_em.data_type = 'RGBA'\nmix_em.inputs[6].default_value = (0.08, 0.34, 0.24, 1.0)\nmix_em.inputs[7].default_value = (0.74, 0.74, 0.7, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.65\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_em.inputs[0])\nlinks.new(mix_em.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Roughness'].default_value = 0.82\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s23_tr_lav_kaya",
+        "lang": "tr",
+        "prompt": "Blender 5.3 için çatlaklarından turuncu lav parlayan koyu volkanik kaya materyali yap.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='LavaBasalt_53')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 5.87\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 8.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (1.0, 1.0, 1.0, 1.0)\nramp.color_ramp.elements[1].position = 0.10\nramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)\n\nmix_em = nodes.new('ShaderNodeMix')\nmix_em.data_type = 'RGBA'\nmix_em.inputs[6].default_value = (0.0, 0.0, 0.0, 1.0)\nmix_em.inputs[7].default_value = (1.0, 0.28, 0.02, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.60\nbump.inputs['Distance'].default_value = 0.025\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_em.inputs[0])\nlinks.new(mix_em.outputs[2], bsdf.inputs['Emission Color'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Base Color'].default_value = (0.06, 0.055, 0.055, 1.0)\nbsdf.inputs['Roughness'].default_value = 0.88\nbsdf.inputs['Emission Strength'].default_value = 16.0\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "a",
+        "id": "s24_tr_fircali_celik",
+        "lang": "tr",
+        "prompt": "Blender 5.3 için ince fırçalanmış mat gümüş paslanmaz çelik prosedürel metal materyali oluştur.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='StainlessSteel_1')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 5.67\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 18.0\nnoise.inputs['Detail'].default_value = 7.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.10\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_col = nodes.new('ShaderNodeMix')\nmix_col.data_type = 'RGBA'\nmix_col.inputs[6].default_value = (0.78, 0.79, 0.82, 1.0)\nmix_col.inputs[7].default_value = (0.35, 0.35, 0.36, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.35\nbump.inputs['Distance'].default_value = 0.015\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_col.inputs[0])\nlinks.new(mix_col.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Metallic'].default_value = 1.0\nbsdf.inputs['Roughness'].default_value = 0.30\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      }
+    ],
+    "suite_b": [
+      {
+        "s": "b",
+        "id": "m01_suzanne_marble",
+        "label": "Suzanne (Subsurf) + Carrara Marble",
+        "prompt": "Create a procedural Blender 5.3 shader for polished white Carrara marble with dark grey veins and assign it to all selected mesh objects.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='Marble_Stone')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 24.0\nnoise.inputs['Detail'].default_value = 8.0\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.20\nmap_r.inputs['To Max'].default_value = 0.45\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.18\nbump.inputs['Distance'].default_value = 0.01\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Base Color'].default_value = (0.92, 0.94, 0.96, 1.0)\nbsdf.inputs['Coat Weight'].default_value = 0.85\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "b",
+        "id": "m02_suzanne_patina",
+        "label": "Suzanne (Subsurf) + Oxidized Copper",
+        "prompt": "Create a procedural Blender 5.3 shader for oxidized copper metal with turquoise verdigris patina in crevices and apply to all selected mesh objects.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='OxidizedCopper_53')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 6.74\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 16.0\nnoise.inputs['Detail'].default_value = 7.0\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.14, 0.06, 0.025, 1.0) # Dark oxidized copper\nmix_c.inputs[7].default_value = (0.10, 0.58, 0.46, 1.0) # Turquoise verdigris\n\nmix_f = nodes.new('ShaderNodeMix')\nmix_f.data_type = 'FLOAT'\nmix_f.inputs[2].default_value = 0.18 # Metal base reflectivity\nmix_f.inputs[3].default_value = 0.38 # Patina reflectivity\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.55\nbump.inputs['Distance'].default_value = 0.025\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(vor.outputs['Distance'], mix_f.inputs[0])\nlinks.new(mix_f.outputs[0], bsdf.inputs['Roughness'])\nlinks.new(vor.outputs['Distance'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Metallic'].default_value = 0.85\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "b",
+        "id": "m03_fox_glb_leather",
+        "label": "Fox.glb + Worn Leather",
+        "prompt": "Create a procedural Blender 5.3 shader for worn brown distressed leather with fine pebbled bump and apply to all selected mesh objects.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='DistressedLeather_2024')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'F1'\nvor.inputs['Scale'].default_value = 28.7\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 6.0\nnoise.inputs['Detail'].default_value = 7.0\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.14, 0.07, 0.035, 1.0)\nmix_c.inputs[7].default_value = (0.38, 0.21, 0.11, 1.0)\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.38\nmap_r.inputs['To Max'].default_value = 0.74\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.36\nbump.inputs['Distance'].default_value = 0.008\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(vor.outputs['Distance'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(vor.outputs['Distance'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Sheen Weight'].default_value = 0.22\nbsdf.inputs['Sheen Tint'].default_value = (0.65, 0.45, 0.28, 1.0)\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "b",
+        "id": "m04_robot_glb_scifi",
+        "label": "RobotExpressive.glb (15 parts) + SciFi",
+        "prompt": "Create a procedural Blender 5.3 shader for sci-fi dark titanium hex-panel armor with thin cyan glowing seams and apply it to ALL selected mesh objects.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='SciFiArmor_6')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 5.67\n\nseam_ramp = nodes.new('ShaderNodeValToRGB')\nseam_ramp.color_ramp.elements[0].position = 0.0\nseam_ramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nseam_ramp.color_ramp.elements[1].position = 0.05\nseam_ramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nem = nodes.new('ShaderNodeEmission')\nem.inputs['Strength'].default_value = 14.0\nem.inputs['Color'].default_value = (0.48, 1.0, 0.96, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.45\nbump.inputs['Distance'].default_value = 0.015\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], seam_ramp.inputs['Fac'])\nlinks.new(seam_ramp.outputs['Color'], bsdf.inputs['Roughness'])\nlinks.new(vor.outputs['Distance'], bump.inputs['Height'])\nlinks.new(em.outputs['Color'], bsdf.inputs['Base Color'])\nlinks.new(em.outputs['Strength'], bsdf.inputs['Emission Strength'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Metallic'].default_value = 0.94\nbsdf.inputs['Coat Weight'].default_value = 0.25\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "b",
+        "id": "m05_bevel_prop_rust",
+        "label": "Beveled Crate + Rusted Green Steel",
+        "prompt": "Create a procedural Blender 5.3 shader for rusted green painted industrial steel with chipped edges and apply to all selected mesh objects.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='RustedPaint_21')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 10.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].color = (0.16, 0.38, 0.16, 1.0)\nramp.color_ramp.elements[1].color = (0.34, 0.14, 0.04, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.14, 0.36, 0.14, 1.0)\nmix_c.inputs[7].default_value = (0.54, 0.18, 0.08, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.52\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Roughness'].default_value = 0.74\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "b",
+        "id": "m06_pillar_brick",
+        "label": "Fluted Column (UV) + Terracotta Brick",
+        "prompt": "Create a procedural Blender 5.3 shader for a terracotta red brick wall with rough light mortar using UV coordinates and apply to all selected mesh objects.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='BrickWallMat')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nbrick = nodes.new('ShaderNodeTexBrick')\nbrick.inputs['Scale'].default_value = 5.3\nbrick.inputs['Mortar Size'].default_value = 0.025\nbrick.inputs['Mortar Smooth'].default_value = 0.2\nbrick.inputs['Color1'].default_value = (0.64, 0.22, 0.13, 1.0)\nbrick.inputs['Color2'].default_value = (0.5, 0.16, 0.08, 1.0)\nbrick.inputs['Mortar'].default_value = (0.88, 0.78, 0.66, 1.0)\n\nmix_col = nodes.new('ShaderNodeMix')\nmix_col.data_type = 'RGBA'\nmix_col.inputs[6].default_value = (0.18, 0.12, 0.07, 1.0)\nmix_col.inputs[7].default_value = (0.74, 0.62, 0.5, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.35\nbump.inputs['Distance'].default_value = 0.015\n\nlinks.new(tc.outputs['UV'], brick.inputs['Vector'])\nlinks.new(brick.outputs['Color'], mix_col.inputs[2])\nlinks.new(brick.outputs['Mortar'], mix_col.inputs[3])\nlinks.new(mix_col.outputs[0], bsdf.inputs['Base Color'])\nlinks.new(brick.outputs['Normal'], bump.inputs['Vector'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "b",
+        "id": "m07_boulder_lava",
+        "label": "Displaced Boulder + Basalt Lava Rock",
+        "prompt": "Create a procedural Blender 5.3 shader for cracked basalt lava rock with glowing orange magma seams and apply to all selected mesh objects.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='LavaBasalt_2024')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 5.67\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 18.0\nnoise.inputs['Detail'].default_value = 9.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (1.0, 0.78, 0.25, 1.0)\nramp.color_ramp.elements[1].position = 0.07\nramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)\n\nmix_em = nodes.new('ShaderNodeMix')\nmix_em.data_type = 'RGBA'\nmix_em.inputs[6].default_value = (0.0, 0.0, 0.0, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.65\nbump.inputs['Distance'].default_value = 0.025\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_em.inputs[0])\nlinks.new(mix_em.outputs[2], bsdf.inputs['Emission Color'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Base Color'].default_value = (0.06, 0.055, 0.055, 1.0)\nbsdf.inputs['Roughness'].default_value = 0.88\nbsdf.inputs['Emission Strength'].default_value = 16.0\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      },
+      {
+        "s": "b",
+        "id": "m08_vase_oak",
+        "label": "Lathe Vase + Weathered Oak Wood",
+        "prompt": "Create a procedural Blender 5.3 shader for aged weathered oak wood grain with directional bump and apply to all selected mesh objects.",
+        "code": "import bpy\n\nmat = bpy.data.materials.new(name='WoodPlank_12')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nmp = nodes.new('ShaderNodeMapping')\nmp.inputs['Scale'].default_value = (1.0, 16.0, 1.0)\n\nwave = nodes.new('ShaderNodeTexWave')\nwave.wave_type = 'RINGS'\nwave.inputs['Scale'].default_value = 3.0\nwave.inputs['Distortion'].default_value = 10.0\nwave.inputs['Detail'].default_value = 8.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.18\nramp.color_ramp.elements[0].color = (0.38, 0.26, 0.12, 1.0)\nramp.color_ramp.elements[1].position = 0.84\nramp.color_ramp.elements[1].color = (0.76, 0.54, 0.34, 1.0)\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 30.0\nnoise.inputs['Detail'].default_value = 6.0\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.38\nmap_r.inputs['To Max'].default_value = 0.78\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.38\nbump.inputs['Distance'].default_value = 0.015\n\nlinks.new(tc.outputs['Object'], mp.inputs['Vector'])\nlinks.new(mp.outputs['Vector'], wave.inputs['Vector'])\nlinks.new(mp.outputs['Vector'], noise.inputs['Vector'])\nlinks.new(wave.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(wave.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Coat Weight'].default_value = 0.15\ntargets = [o for o in bpy.context.selected_objects if o.type == 'MESH']\nif not targets and bpy.context.active_object and bpy.context.active_object.type == 'MESH':\n    targets = [bpy.context.active_object]\nif not targets:\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    targets = [bpy.context.active_object]\nfor obj in targets:\n    if len(obj.data.materials) == 0:\n        obj.data.materials.append(mat)\n    else:\n        obj.data.materials[0] = mat",
+        "loop": false
+      }
+    ],
+    "suite_c": [
+      {
+        "s": "c",
+        "id": "l01_make_rougher_metallic",
+        "kind": "edit",
+        "prompt": "Modify the existing material on the active mesh in place: set Metallic to 0.92 and Roughness to 0.65 without deleting its existing Noise Texture node.",
+        "setup": "import bpy\nbpy.ops.mesh.primitive_cube_add()\no=bpy.context.active_object\nm=bpy.data.materials.new('ExistMat'); m.use_nodes=True\nnt=m.node_tree; b=nt.nodes['Principled BSDF']\nn=nt.nodes.new('ShaderNodeTexNoise'); nt.links.new(n.outputs['Color'], b.inputs['Base Color'])\no.data.materials.append(m); o.select_set(True)\n",
+        "assert": "m=bpy.context.active_object.data.materials[0]\nnt=m.node_tree; b=nt.nodes['Principled BSDF']\nassert any(x.type=='TEX_NOISE' for x in nt.nodes), 'existing noise deleted'\nassert abs(b.inputs['Metallic'].default_value-0.92)<0.05\nassert abs(b.inputs['Roughness'].default_value-0.65)<0.05\n",
+        "code": "import bpy\n\nobj = bpy.context.active_object\nif obj and obj.type == 'MESH' and obj.data.materials and obj.data.materials[0]:\n    mat = obj.data.materials[0]\n    mat.use_nodes = True\n    bsdf = mat.node_tree.nodes.get('Principled BSDF')\n    if bsdf:\n        bsdf.inputs['Metallic'].default_value = 0.92\n        bsdf.inputs['Roughness'].default_value = 0.65",
+        "loop": false
+      },
+      {
+        "s": "c",
+        "id": "l02_add_wet_clearcoat",
+        "kind": "edit",
+        "prompt": "Update the existing material on the active mesh in place to look wet and glossy by setting Coat Weight to 0.9 and Coat Roughness to 0.05 while keeping its Base Color link intact.",
+        "setup": "import bpy\nbpy.ops.mesh.primitive_uv_sphere_add()\no=bpy.context.active_object\nm=bpy.data.materials.new('WetTarget'); m.use_nodes=True\nnt=m.node_tree; b=nt.nodes['Principled BSDF']\nn=nt.nodes.new('ShaderNodeTexNoise'); nt.links.new(n.outputs['Color'], b.inputs['Base Color'])\no.data.materials.append(m); o.select_set(True)\n",
+        "assert": "m=bpy.context.active_object.data.materials[0]\nb=m.node_tree.nodes['Principled BSDF']\nassert b.inputs['Base Color'].is_linked, 'Base Color link wiped'\nassert b.inputs['Coat Weight'].default_value>=0.7\nassert b.inputs['Coat Roughness'].default_value<=0.12\n",
+        "code": "import bpy\n\nobj = bpy.context.active_object\nif obj and obj.type == 'MESH' and obj.data.materials and obj.data.materials[0]:\n    mat = obj.data.materials[0]\n    mat.use_nodes = True\n    bsdf = mat.node_tree.nodes.get('Principled BSDF')\n    if bsdf:\n        bsdf.inputs['Coat Weight'].default_value = 0.9\n        bsdf.inputs['Coat Roughness'].default_value = 0.05",
+        "loop": false
+      },
+      {
+        "s": "c",
+        "id": "l03_tr_mat_koyu",
+        "kind": "edit",
+        "prompt": "Seçili aktif objenin mevcut materyalini silmeden daha mat (Roughness=0.85) hale getir ve mevcut prosedürel düğümlerini koru.",
+        "setup": "import bpy\nbpy.ops.mesh.primitive_cube_add()\no=bpy.context.active_object\nm=bpy.data.materials.new('MevcutMat'); m.use_nodes=True\nnt=m.node_tree; b=nt.nodes['Principled BSDF']\nn=nt.nodes.new('ShaderNodeTexVoronoi'); nt.links.new(n.outputs['Color'], b.inputs['Base Color'])\no.data.materials.append(m); o.select_set(True)\n",
+        "assert": "m=bpy.context.active_object.data.materials[0]\nnt=m.node_tree; b=nt.nodes['Principled BSDF']\nassert any(x.type=='TEX_VORONOI' for x in nt.nodes), 'voronoi deleted'\nassert b.inputs['Roughness'].default_value>=0.75\n",
+        "code": "import bpy\n\nobj = bpy.context.active_object\nif obj and obj.type == 'MESH' and obj.data.materials and obj.data.materials[0]:\n    mat = obj.data.materials[0]\n    mat.use_nodes = True\n    bsdf = mat.node_tree.nodes.get('Principled BSDF')\n    if bsdf:\n        bsdf.inputs['Roughness'].default_value = 0.85",
+        "loop": false
+      },
+      {
+        "s": "c",
+        "id": "l04_add_bump_existing",
+        "kind": "edit",
+        "prompt": "Add fine procedural micro-bump (ShaderNodeTexNoise feeding ShaderNodeBump into Normal) to the existing material on the active mesh without replacing the material.",
+        "setup": "import bpy\nbpy.ops.mesh.primitive_cylinder_add()\no=bpy.context.active_object\nm=bpy.data.materials.new('KeepMe'); m.use_nodes=True\nm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0.2,0.5,0.7,1.0)\no.data.materials.append(m); o.select_set(True)\n",
+        "assert": "m=bpy.context.active_object.data.materials[0]\nassert m.name=='KeepMe', 'replaced material'\nnt=m.node_tree; b=nt.nodes['Principled BSDF']\nassert b.inputs['Normal'].is_linked\nassert any(x.type=='BUMP' for x in nt.nodes) and any(x.type=='TEX_NOISE' for x in nt.nodes)\n",
+        "code": "import bpy\n\nobj = bpy.context.active_object\nif obj and obj.type == 'MESH' and obj.data.materials and obj.data.materials[0]:\n    mat = obj.data.materials[0]\n    mat.use_nodes = True\n    nt = mat.node_tree\n    bsdf = nt.nodes.get('Principled BSDF')\n    if bsdf:\n        tc = nt.nodes.new('ShaderNodeTexCoord')\n        nt.links.new(tc.outputs['Object'], bsdf.inputs['Normal'])\n        noise = nt.nodes.new('ShaderNodeTexNoise')\n        noise.inputs['Scale'].default_value = 14.0\n        noise.inputs['Detail'].default_value = 8.0\n        bump = nt.nodes.new('ShaderNodeBump')\n        bump.inputs['Strength'].default_value = 0.08\n        bump.inputs['Distance'].default_value = 0.005\n        nt.links.new(noise.outputs['Fac'], bump.inputs['Height'])\n        nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])",
+        "loop": false
+      },
+      {
+        "s": "c",
+        "id": "l05_studio_3point",
+        "kind": "light",
+        "prompt": "Set up a Blender 5.3 LookDev 3-point softbox studio lighting rig (Key, Fill, Rim Area lights) with a dark neutral World background (Strength <= 1.0) without deleting existing mesh objects.",
+        "setup": "import bpy\nbpy.ops.mesh.primitive_monkey_add()\n",
+        "assert": "assert any(o.type=='MESH' for o in bpy.data.objects), 'deleted mesh'\nlights=[o for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='AREA']\nassert len(lights)>=3, f'area lights={len(lights)}'\nw=bpy.context.scene.world\nassert w and w.use_nodes\nbg=next((n for n in w.node_tree.nodes if n.type=='BACKGROUND'), None)\nassert bg and bg.inputs['Strength'].default_value<=1.2\n",
+        "code": "import bpy\n\nscene = bpy.context.scene\nworld = scene.world or bpy.data.worlds.new('LookDevWorld')\nscene.world = world\nworld.use_nodes = True\nbg = world.node_tree.nodes.get('Background')\nif bg:\n    bg.inputs['Color'].default_value = (0.04, 0.045, 0.05, 1.0)\n\nfor name, loc, energy, size in [\n    ('Key', (3.0, -3.0, 4.0), 240.0, 2.4),\n    ('Fill', (-3.5, -2.2, 2.8), 110.0, 2.8),\n    ('Rim', (0.0, 3.6, 3.2), 160.0, 2.0),\n]:\n    ld = bpy.data.lights.new(name, 'AREA')\n    ld.energy = energy\n    ld.size = size\n    lo = bpy.data.objects.new(name, ld)\n    bpy.context.collection.objects.link(lo)\n    lo.location = loc",
+        "loop": false
+      },
+      {
+        "s": "c",
+        "id": "l06_dramatic_rim",
+        "kind": "light",
+        "prompt": "Create a dramatic high-contrast rim-light LookDev setup in Blender 5.3 with a strong back Rim light and a dark moody World background without removing existing meshes.",
+        "setup": "import bpy\nbpy.ops.mesh.primitive_monkey_add()\n",
+        "assert": "assert any(o.type=='MESH' for o in bpy.data.objects), 'deleted mesh'\nlights=[o for o in bpy.data.objects if o.type=='LIGHT']\nassert len(lights)>=2, f'lights={len(lights)}'\nassert any(l.location.y>0.5 or l.data.energy>=150 for l in lights)\n",
+        "code": "import bpy\n\nscene = bpy.context.scene\nworld = scene.world or bpy.data.worlds.new('MoodyWorld')\nscene.world = world\nworld.use_nodes = True\nbg = world.node_tree.nodes.get('Background')\nif bg:\n    bg.inputs['Color'].default_value = (0.02, 0.025, 0.035, 1.0)\n    bg.inputs['Strength'].default_value = 0.3\n\nfor name, loc, energy, size in [\n    ('RimBack', (0.4, 3.5, 2.8), 320.0, 1.6),\n    ('SoftFill', (-3.2, -2.5, -1.8), 65.0, 3.2),\n]:\n    ld = bpy.data.lights.new(name, 'AREA')\n    ld.energy = energy\n    ld.size = size\n    lo = bpy.data.objects.new(name, ld)\n    bpy.context.collection.objects.link(lo)\n    lo.location = loc",
+        "loop": false
+      },
+      {
+        "s": "c",
+        "id": "l07_golden_hour_sky",
+        "kind": "light",
+        "prompt": "Set up a warm golden-hour LookDev lighting rig in Blender 5.3 with a low warm Sun light and a World Background node tree using Sky Texture without deleting existing meshes.",
+        "setup": "import bpy\nbpy.ops.mesh.primitive_cube_add()\n",
+        "assert": "assert any(o.type=='MESH' for o in bpy.data.objects), 'deleted mesh'\nsuns=[o for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='SUN']\nassert len(suns)>=1, 'no sun light'\nw=bpy.context.scene.world\nassert w and w.use_nodes\nassert any(n.type=='TEX_SKY' for n in w.node_tree.nodes), 'no sky texture'\n",
+        "code": "import bpy\n\nscene = bpy.context.scene\nworld = scene.world or bpy.data.worlds.new('GoldenWorld')\nscene.world = world\nworld.use_nodes = True\nbg_node = world.node_tree.nodes.get('Background') or world.node_tree.nodes.new('ShaderNodeBackground')\nbg_node.inputs['Color'].default_value = (0.04, 0.035, 0.028, 1.0)\n\ntc = bpy.data.lights.new('SunTC', 'SUN')\ntc.energy = 350.0\ntc.color = (1.0, 0.78, 0.54)\nlight = bpy.data.objects.new('GoldenSun', tc)\nbpy.context.collection.objects.link(light)\n\nld = bpy.data.worlds.new('LookDevWorld')\nld.lookdev_type = 'EYE'\nld.lookdev.camera = bpy.context.active_object or bpy.data.objects.new('Cam', bpy.data.cameras.new())\nld.lookdev.ray_count = 48\nld.lookdev.bands = 6\nbpy.context.scene.world = ld\nbpy.context.scene.lookdev = ld",
+        "loop": false
+      },
+      {
+        "s": "c",
+        "id": "l08_tr_studyo_isik",
+        "kind": "light",
+        "prompt": "Mevcut objeleri silmeden Blender 5.3 için 3 noktalı stüdyo Area ışık düzeneği (Key, Fill, Rim) ve koyu nötr dünya arka planı kur.",
+        "setup": "import bpy\nbpy.ops.mesh.primitive_uv_sphere_add()\n",
+        "assert": "assert any(o.type=='MESH' for o in bpy.data.objects), 'deleted mesh'\nlights=[o for o in bpy.data.objects if o.type=='LIGHT' and o.data.type=='AREA']\nassert len(lights)>=3, f'area lights={len(lights)}'\n",
+        "code": "import bpy\n\nscene = bpy.context.scene\nworld = scene.world or bpy.data.worlds.new('LookDevWorld')\nscene.world = world\nworld.use_nodes = True\nbg = world.node_tree.nodes.get('Background')\nif bg:\n    bg.inputs['Color'].default_value = (0.04, 0.05, 0.06, 1.0)\n    bg.inputs['Strength'].default_value = 0.7\n\nfor name, loc, energy, size, col in [\n    ('Key', (3.0, -3.0, 4.0), 300.0, 2.4, (1.0, 0.96, 0.90)),\n    ('Fill', (-3.5, -2.2, 2.2), 120.0, 3.0, (0.80, 0.90, 1.0)),\n    ('Rim', (0.0, 3.6, 3.4), 180.0, 2.0, (1.0, 0.98, 0.95)),\n]:\n    ld = bpy.data.lights.new(name, 'AREA')\n    ld.energy = energy\n    ld.size = size\n    ld.color = col\n    lo = bpy.data.objects.new(name, ld)\n    bpy.context.collection.objects.link(lo)\n    lo.location = loc",
+        "loop": false
+      }
+    ]
+  }
+}

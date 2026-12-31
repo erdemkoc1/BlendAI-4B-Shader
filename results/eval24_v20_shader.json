@@ -1,0 +1,548 @@
+{
+  "tag": "v20_shader",
+  "stats": {
+    "total_pass": 23,
+    "total": 24,
+    "en_pass": 17,
+    "en_total": 18,
+    "tr_pass": 6,
+    "tr_total": 6,
+    "loops": 0,
+    "avg_nodes_pass": 7.3,
+    "elapsed_sec": 421.1
+  },
+  "results": [
+    {
+      "id": "s01_rusted_green_steel",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for rusted green painted industrial steel with chipped edges and subtle metallic wear.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "RustedPaintMetal_01",
+        "nodes": 9,
+        "links": 10,
+        "proc_nodes": [
+          "TEX_NOISE",
+          "TEX_VORONOI"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Roughness",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s01_rusted_green_steel.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='RustedPaintMetal_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 4.68\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 9.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.07\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.0, 0.0, 0.0, 1.0)\nmix_c.inputs[7].default_value = (0.16, 0.38, 0.08, 1.0)\n\nmix_m = nodes.new('ShaderNodeMix')\nmix_m.data_type = 'FLOAT'\nmix_m.inputs[2].default_value = 0.08\nmix_m.inputs[3].default_value = 0.28\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.45\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], mix_m.inputs[0])\nlinks.new(mix_m.outputs[0], bsdf.inputs['Roughness'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s02_wet_asphalt",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for wet rainy asphalt with glossy puddles, rough gravel micro-bump, and dark damp color variation.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "WetAsphalt_01",
+        "nodes": 8,
+        "links": 8,
+        "proc_nodes": [
+          "TEX_NOISE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s02_wet_asphalt.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='WetAsphalt_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\npuddle = nodes.new('ShaderNodeTexNoise')\npuddle.inputs['Scale'].default_value = 4.48\npuddle.inputs['Detail'].default_value = 6.0\n\ngravel = nodes.new('ShaderNodeTexNoise')\ngravel.inputs['Scale'].default_value = 18.0\ngravel.inputs['Detail'].default_value = 12.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.10\nramp.color_ramp.elements[1].color = (0.18, 0.18, 0.18, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.04, 0.045, 0.05, 1.0)\nmix_c.inputs[7].default_value = (0.14, 0.145, 0.15, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.38\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], puddle.inputs['Vector'])\nlinks.new(tc.outputs['Object'], gravel.inputs['Vector'])\nlinks.new(puddle.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(puddle.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Roughness'].default_value = 0.78\nbsdf.inputs['Metallic'].default_value = 0.12\nbsdf.inputs['Coat Weight'].default_value = 1.0\nbsdf.inputs['Coat Roughness'].default_value = 0.08\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s03_carrara_marble",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for polished white Carrara marble with wavy dark grey mineral veins and subtle clearcoat.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "Marble_01",
+        "nodes": 7,
+        "links": 7,
+        "proc_nodes": [
+          "TEX_WAVE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s03_carrara_marble.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='Marble_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nwave = nodes.new('ShaderNodeTexWave')\nwave.wave_type = 'BANDS'\nwave.bands_direction = 'DIAGONAL'\nwave.wave_profile = 'SIN'\nwave.inputs['Scale'].default_value = 4.6\nwave.inputs['Distortion'].default_value = 6.5\nwave.inputs['Detail'].default_value = 9.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.18\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.88, 0.86, 0.84, 1.0)\nmix_c.inputs[7].default_value = (0.08, 0.07, 0.07, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.06\nbump.inputs['Distance'].default_value = 0.005\n\nlinks.new(tc.outputs['Object'], wave.inputs['Vector'])\nlinks.new(wave.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(wave.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Roughness'].default_value = 0.04\nbsdf.inputs['Coat Weight'].default_value = 1.0\nbsdf.inputs['Coat Roughness'].default_value = 0.03\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s04_weathered_oak",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for aged weathered oak wood planks with directional grain bump and warm muted brown variation.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "WeatheredOak_01",
+        "nodes": 7,
+        "links": 7,
+        "proc_nodes": [
+          "TEX_NOISE",
+          "TEX_WAVE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s04_weathered_oak.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='WeatheredOak_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nwave = nodes.new('ShaderNodeTexWave')\nwave.wave_type = 'RINGS'\nwave.wave_profile = 'SIN'\nwave.inputs['Scale'].default_value = 4.6\nwave.inputs['Distortion'].default_value = 10.0\nwave.inputs['Detail'].default_value = 10.0\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 6.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.08, 0.05, 0.03, 1.0)\nramp.color_ramp.elements[1].position = 0.20\nramp.color_ramp.elements[1].color = (0.38, 0.24, 0.14, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.48\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], wave.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(wave.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Roughness'].default_value = 0.68\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s05_mossy_granite",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for a moss-covered dark granite boulder blending rough wet rock with patchy green moss.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "MossGranite_01",
+        "nodes": 9,
+        "links": 10,
+        "proc_nodes": [
+          "TEX_NOISE",
+          "TEX_VORONOI"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s05_mossy_granite.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='MossGranite_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 4.48\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 9.0\n\nmix_m = nodes.new('ShaderNodeMix')\nmix_m.data_type = 'FLOAT'\nmix_m.inputs[0].default_value = 0.28\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.35\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.04, 0.04, 0.05, 1.0)\nmix_c.inputs[7].default_value = (0.14, 0.38, 0.08, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.65\nbump.inputs['Distance'].default_value = 0.025\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], mix_m.inputs[2])\nlinks.new(noise.outputs['Fac'], mix_m.inputs[3])\nlinks.new(mix_m.outputs[0], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(ramp.outputs['Color'], bump.inputs['Height'])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s06_terracotta_brick",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for a terracotta red brick wall with recessed rough light grey mortar and brick color jitter.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "BrickWall_01",
+        "nodes": 8,
+        "links": 10,
+        "proc_nodes": [
+          "TEX_BRICK",
+          "TEX_NOISE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Roughness",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s06_terracotta_brick.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='BrickWall_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nbrick = nodes.new('ShaderNodeTexBrick')\nbrick.inputs['Scale'].default_value = 4.6\nbrick.inputs['Mortar Size'].default_value = 0.02\nbrick.inputs['Mortar Smooth'].default_value = 0.15\nbrick.inputs['Color1'].default_value = (0.68, 0.16, 0.08, 1.0)\nbrick.inputs['Color2'].default_value = (0.48, 0.08, 0.03, 1.0)\nbrick.inputs['Mortar'].default_value = (0.74, 0.74, 0.74, 1.0)\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 28.0\nnoise.inputs['Detail'].default_value = 8.0\n\nmix_h = nodes.new('ShaderNodeMix')\nmix_h.data_type = 'FLOAT'\nmix_h.inputs[0].default_value = 0.15\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.68\nmap_r.inputs['To Max'].default_value = 0.88\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.52\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], brick.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(brick.outputs['Color'], bsdf.inputs['Base Color'])\nlinks.new(brick.outputs['Fac'], mix_h.inputs[2])\nlinks.new(noise.outputs['Fac'], mix_h.inputs[3])\nlinks.new(mix_h.outputs[0], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(mix_h.outputs[0], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s07_carbon_fiber",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for clearcoated diagonal woven carbon fiber with crisp glossy sheen and weave bump.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "CarbonFiber_01",
+        "nodes": 8,
+        "links": 8,
+        "proc_nodes": [
+          "TEX_WAVE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s07_carbon_fiber.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='CarbonFiber_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nmp = nodes.new('ShaderNodeMapping')\nmp.inputs['Rotation'].default_value = (0.0, 0.0, 0.785)\n\nwave = nodes.new('ShaderNodeTexWave')\nwave.wave_type = 'BANDS'\nwave.bands_direction = 'DIAGONAL'\nwave.wave_profile = 'SIN'\nwave.inputs['Scale'].default_value = 4.6\nwave.inputs['Distortion'].default_value = 6.0\nwave.inputs['Detail'].default_value = 10.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.18\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.04, 0.04, 0.05, 1.0)\nmix_c.inputs[7].default_value = (0.12, 0.12, 0.13, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.30\nbump.inputs['Distance'].default_value = 0.005\n\nlinks.new(tc.outputs['Object'], mp.inputs['Vector'])\nlinks.new(mp.outputs['Vector'], wave.inputs['Vector'])\nlinks.new(wave.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(wave.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Metallic'].default_value = 0.65\nbsdf.inputs['Roughness'].default_value = 0.06\nbsdf.inputs['Coat Weight'].default_value = 1.0\nbsdf.inputs['Coat Roughness'].default_value = 0.04\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s08_frosted_glass",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for frosted hammered privacy glass with rippled refractive distortion and soft roughness variation.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "FrostedGlass_01",
+        "nodes": 6,
+        "links": 6,
+        "proc_nodes": [
+          "TEX_NOISE"
+        ],
+        "bsdf_linked": [
+          "Roughness",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s08_frosted_glass.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='FrostedGlass_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 6.0\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.14\nmap_r.inputs['To Max'].default_value = 0.28\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.18\nbump.inputs['Distance'].default_value = 0.008\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Base Color'].default_value = (0.88, 0.94, 0.98, 1.0)\nbsdf.inputs['Transmission Weight'].default_value = 0.96\nbsdf.inputs['IOR'].default_value = 1.50\nbsdf.inputs['Coat Weight'].default_value = 0.15\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s09_lava_basalt",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for cracked basalt lava rock with glowing orange magma seams running between dark rough plates.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "LavaBasalt_01",
+        "nodes": 8,
+        "links": 8,
+        "proc_nodes": [
+          "TEX_NOISE",
+          "TEX_VORONOI"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s09_lava_basalt.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='LavaBasalt_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 4.68\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 9.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (1.0, 1.0, 1.0, 1.0)\nramp.color_ramp.elements[1].position = 0.07\nramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.04, 0.045, 0.055, 1.0)\nmix_c.inputs[7].default_value = (0.18, 0.08, 0.02, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.85\nbump.inputs['Distance'].default_value = 0.03\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Roughness'].default_value = 0.88\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s10_iridescent_paint",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for iridescent purple-teal pearlescent car paint with thick glossy clearcoat and viewing-angle shift.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "PearlCarPaint_01",
+        "nodes": 8,
+        "links": 9,
+        "proc_nodes": [
+          "TEX_WAVE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Roughness",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s10_iridescent_paint.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='PearlCarPaint_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nwave = nodes.new('ShaderNodeTexWave')\nwave.wave_type = 'BANDS'\nwave.bands_direction = 'DIAGONAL'\nwave.wave_profile = 'SIN'\nwave.inputs['Scale'].default_value = 4.68\nwave.inputs['Distortion'].default_value = 6.0\nwave.inputs['Detail'].default_value = 9.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.18\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.0, 0.0, 0.0, 1.0)\nmix_c.inputs[7].default_value = (0.0, 0.0, 0.0, 1.0)\n\nmix_r = nodes.new('ShaderNodeMix')\nmix_r.data_type = 'FLOAT'\nmix_r.inputs[2].default_value = 0.04\nmix_r.inputs[3].default_value = 0.92\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.08\nbump.inputs['Distance'].default_value = 0.005\n\nlinks.new(tc.outputs['Object'], wave.inputs['Vector'])\nlinks.new(wave.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(wave.outputs['Fac'], mix_r.inputs[0])\nlinks.new(mix_r.outputs[0], bsdf.inputs['Roughness'])\nlinks.new(wave.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s11_jade_stone",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for translucent green jade stone with cloudy internal veins and soft waxy subsurface glow.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "JadeSubsurface",
+        "nodes": 7,
+        "links": 7,
+        "proc_nodes": [
+          "TEX_NOISE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s11_jade_stone.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='JadeSubsurface')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 10.6\nnoise.inputs['Detail'].default_value = 7.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.42\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.58\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.0, 0.2, 0.38, 1.0)\nmix_c.inputs[7].default_value = (0.18, 0.48, 0.66, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.28\nbump.inputs['Distance'].default_value = 0.015\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(ramp.outputs['Color'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Subsurface Weight'].default_value = 0.82\nbsdf.inputs['Subsurface Scale'].default_value = 0.08\nbsdf.inputs['IOR'].default_value = 1.52\nbsdf.inputs['Roughness'].default_value = 0.14\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s12_worn_leather",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for worn brown distressed leather with fine pebbled cell bump and lighter rubbed highlights.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "WornLeather_08",
+        "nodes": 7,
+        "links": 7,
+        "proc_nodes": [
+          "TEX_NOISE",
+          "TEX_VORONOI"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s12_worn_leather.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='WornLeather_08')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 10.4\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 6.0\nnoise.inputs['Detail'].default_value = 7.0\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.14, 0.06, 0.025, 1.0)\nmix_c.inputs[7].default_value = (0.38, 0.18, 0.08, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.48\nbump.inputs['Distance'].default_value = 0.015\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(vor.outputs['Distance'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Roughness'].default_value = 0.78\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s13_oxidized_copper",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for oxidized copper metal with turquoise verdigris patina gathering inside crevices.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "PatinaMetal_01",
+        "nodes": 7,
+        "links": 7,
+        "proc_nodes": [
+          "TEX_NOISE",
+          "TEX_VORONOI"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s13_oxidized_copper.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='PatinaMetal_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 4.68\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 9.0\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.04, 0.04, 0.05, 1.0)\nmix_c.inputs[7].default_value = (0.18, 0.66, 0.58, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.45\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(vor.outputs['Distance'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Metallic'].default_value = 0.88\nbsdf.inputs['Roughness'].default_value = 0.30\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s14_cracked_clay",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for cracked dry desert clay mud with Voronoi fracture grooves and dusty matte roughness.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "CrackedClay_01",
+        "nodes": 7,
+        "links": 7,
+        "proc_nodes": [
+          "TEX_NOISE",
+          "TEX_VORONOI"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s14_cracked_clay.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='CrackedClay_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 10.4\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 6.0\nnoise.inputs['Detail'].default_value = 7.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.10\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.45\nbump.inputs['Distance'].default_value = 0.025\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])\nlinks.new(vor.outputs['Distance'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Roughness'].default_value = 0.88\nbsdf.inputs['Coat Weight'].default_value = 0.25\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s15_brushed_gold",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for brushed satin gold metal with fine horizontal anisotropic-like streak bump and warm sheen.",
+      "ok": false,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 261, in _run_verify_sub\n    exec(compile(code, f\"<{tid}>\", \"exec\"), ns, ns)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<s15_brushed_gold>\", line 25, in <module>\nKeyError: 'bpy_prop_collection[key]: key \"Vector\" not found'\n",
+      "meta": {},
+      "png": "",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='BrushedMetal_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 10.0\nnoise.inputs['Roughness'].default_value = 0.32\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.24\nmap_r.inputs['To Max'].default_value = 0.44\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.06\nbump.inputs['Distance'].default_value = 0.003\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(tc.outputs['Object'], map_r.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], bsdf.inputs['Roughness'])\nlinks.new(noise.outputs['Fac'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Base Color'])\nlinks.new(map_r.outputs['Result'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Metallic'].default_value = 1.0\nbsdf.inputs['Specular IOR Level'].default_value = 0.62\nbsdf.inputs['Coat Weight'].default_value = 0.25\nbsdf.inputs['Coat Roughness'].default_value = 0.08\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s16_glacier_ice",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for blue glacier ice with internal fracture lines, frosted patches, and glassy transmission.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "GlacierIce_01",
+        "nodes": 7,
+        "links": 7,
+        "proc_nodes": [
+          "TEX_NOISE",
+          "TEX_VORONOI"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s16_glacier_ice.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='GlacierIce_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 4.68\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 7.0\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.68, 0.84, 0.96, 1.0)\nmix_c.inputs[7].default_value = (0.08, 0.18, 0.26, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.22\nbump.inputs['Distance'].default_value = 0.015\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(vor.outputs['Distance'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Transmission Weight'].default_value = 0.85\nbsdf.inputs['IOR'].default_value = 1.31\nbsdf.inputs['Coat Weight'].default_value = 0.25\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s17_scifi_titanium",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for sci-fi dark titanium hex-panel armor with thin cyan glowing energy seams.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "SciFiArmor_01",
+        "nodes": 6,
+        "links": 6,
+        "proc_nodes": [
+          "TEX_VORONOI"
+        ],
+        "bsdf_linked": [
+          "Normal",
+          "Emission Color"
+        ]
+      },
+      "png": "/content/v20_renders/s17_scifi_titanium.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='SciFiArmor_01')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 4.68\n\nseam_ramp = nodes.new('ShaderNodeValToRGB')\nseam_ramp.color_ramp.elements[0].position = 0.0\nseam_ramp.color_ramp.elements[0].color = (0.0, 1.0, 1.0, 1.0)\nseam_ramp.color_ramp.elements[1].position = 0.06\nseam_ramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.45\nbump.inputs['Distance'].default_value = 0.015\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], seam_ramp.inputs['Fac'])\nlinks.new(seam_ramp.outputs['Color'], bsdf.inputs['Emission Color'])\nlinks.new(vor.outputs['Distance'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\n\nbsdf.inputs['Base Color'].default_value = (0.08, 0.09, 0.12, 1.0)\nbsdf.inputs['Metallic'].default_value = 0.92\nbsdf.inputs['Roughness'].default_value = 0.30\nbsdf.inputs['Emission Strength'].default_value = 10.0\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s18_beeswax_candle",
+      "lang": "en",
+      "prompt": "Create a procedural Blender 5.3 shader for warm golden beeswax candle material with soft subsurface scattering and smooth waxy bump.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "WaxCandle",
+        "nodes": 6,
+        "links": 6,
+        "proc_nodes": [
+          "TEX_NOISE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s18_beeswax_candle.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='WaxCandle')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 10.4\nnoise.inputs['Detail'].default_value = 6.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.18\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.26\nbump.inputs['Distance'].default_value = 0.008\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Subsurface Weight'].default_value = 0.72\nbsdf.inputs['Subsurface Scale'].default_value = 0.02\nbsdf.inputs['IOR'].default_value = 1.46\nbsdf.inputs['Roughness'].default_value = 0.08\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s19_tr_pasli_kirmizi",
+      "lang": "tr",
+      "prompt": "Blender 5.3 için paslanmış ve kenarları soyulmuş eski kırmızı metal boyası prosedürel PBR materyali oluştur.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "RustedRedMetal_53",
+        "nodes": 8,
+        "links": 9,
+        "proc_nodes": [
+          "TEX_NOISE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Metallic",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s19_tr_pasli_kirmizi.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='RustedRedMetal_53')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 6.4\nnoise.inputs['Detail'].default_value = 11.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.18\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.14, 0.03, 0.01, 1.0)\nmix_c.inputs[7].default_value = (0.08, 0.03, 0.02, 1.0)\n\nmix_r = nodes.new('ShaderNodeMix')\nmix_r.data_type = 'FLOAT'\nmix_r.inputs[2].default_value = 0.28\nmix_r.inputs[3].default_value = 0.82\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.48\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(ramp.outputs['Color'], mix_r.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(mix_r.outputs[0], bsdf.inputs['Metallic'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s20_tr_islak_asfalt",
+      "lang": "tr",
+      "prompt": "Blender 5.3 için yağmurdan ıslanmış, yer yer parlak su birikintili pürüzlü asfalt materyali yap.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "WetAsphalt_53",
+        "nodes": 7,
+        "links": 7,
+        "proc_nodes": [
+          "TEX_NOISE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s20_tr_islak_asfalt.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='WetAsphalt_53')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 10.6\nnoise.inputs['Detail'].default_value = 11.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.18\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.03, 0.035, 0.045, 1.0)\nmix_c.inputs[7].default_value = (0.12, 0.13, 0.14, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.52\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Roughness'].default_value = 0.78\nws = 0.06\nbsdf.inputs['Metallic'].default_value = ws\nbsdf.inputs['Coat Weight'].default_value = ws\nbsdf.inputs['IOR'].default_value = 1.52\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s21_tr_altin_mermer",
+      "lang": "tr",
+      "prompt": "Blender 5.3 için ince altın damarlı parlak siyah mermer prosedürel materyali oluştur.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "Mat_MarbledGold",
+        "nodes": 7,
+        "links": 8,
+        "proc_nodes": [
+          "TEX_NOISE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Roughness",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s21_tr_altin_mermer.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='Mat_MarbledGold')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 10.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.12\nramp.color_ramp.elements[1].color = (1.0, 0.84, 0.18, 1.0)\n\nmap_r = nodes.new('ShaderNodeMapRange')\nmap_r.inputs['To Min'].default_value = 0.04\nmap_r.inputs['To Max'].default_value = 0.09\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.06\nbump.inputs['Distance'].default_value = 0.005\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], bsdf.inputs['Base Color'])\nlinks.new(noise.outputs['Fac'], map_r.inputs['Value'])\nlinks.new(map_r.outputs['Result'], bsdf.inputs['Roughness'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Metallic'].default_value = 0.85\nbsdf.inputs['Coat Weight'].default_value = 1.0\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s22_tr_yosunlu_tas",
+      "lang": "tr",
+      "prompt": "Blender 5.3 için yosun tutmuş ıslak gri taş duvar materyali oluştur; taş pürüzü ve yosun renk geçişi olsun.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "MossyStone_53",
+        "nodes": 8,
+        "links": 8,
+        "proc_nodes": [
+          "TEX_NOISE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s22_tr_yosunlu_tas.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='MossyStone_53')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 10.4\nnoise.inputs['Detail'].default_value = 11.0\nnoise.inputs['Roughness'].default_value = 0.72\n\nfine = nodes.new('ShaderNodeTexNoise')\nfine.inputs['Scale'].default_value = 38.0\nfine.inputs['Detail'].default_value = 8.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.42\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.58\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.16, 0.15, 0.14, 1.0)\nmix_c.inputs[7].default_value = (0.06, 0.055, 0.05, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.48\nbump.inputs['Distance'].default_value = 0.02\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(tc.outputs['Object'], fine.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(fine.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Roughness'].default_value = 0.70\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s23_tr_lav_kaya",
+      "lang": "tr",
+      "prompt": "Blender 5.3 için çatlaklarından turuncu lav parlayan koyu volkanik kaya materyali yap.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "LavaBasalt_53",
+        "nodes": 7,
+        "links": 7,
+        "proc_nodes": [
+          "TEX_NOISE",
+          "TEX_VORONOI"
+        ],
+        "bsdf_linked": [
+          "Normal",
+          "Emission Color"
+        ]
+      },
+      "png": "/content/v20_renders/s23_tr_lav_kaya.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='LavaBasalt_53')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nvor = nodes.new('ShaderNodeTexVoronoi')\nvor.feature = 'DISTANCE_TO_EDGE'\nvor.inputs['Scale'].default_value = 4.68\n\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 14.0\nnoise.inputs['Detail'].default_value = 9.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (1.0, 1.0, 1.0, 1.0)\nramp.color_ramp.elements[1].position = 0.07\nramp.color_ramp.elements[1].color = (0.0, 0.0, 0.0, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.65\nbump.inputs['Distance'].default_value = 0.035\n\nlinks.new(tc.outputs['Object'], vor.inputs['Vector'])\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(vor.outputs['Distance'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], bsdf.inputs['Emission Color'])\nlinks.new(noise.outputs['Fac'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Base Color'].default_value = (0.06, 0.055, 0.055, 1.0)\nbsdf.inputs['Roughness'].default_value = 0.88\nbsdf.inputs['Emission Strength'].default_value = 16.0\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    },
+    {
+      "id": "s24_tr_fircali_celik",
+      "lang": "tr",
+      "prompt": "Blender 5.3 için ince fırçalanmış mat gümüş paslanmaz çelik prosedürel metal materyali oluştur.",
+      "ok": true,
+      "loop": false,
+      "err": "Traceback (most recent call last):\n  File \"/content/opd_v2/eval_shader_24.py\", line 283, in _run_verify_sub\n    from PIL import Image\nModuleNotFoundError: No module named 'PIL'\n",
+      "meta": {
+        "mat_name": "BrushedMetal_53",
+        "nodes": 7,
+        "links": 7,
+        "proc_nodes": [
+          "TEX_NOISE"
+        ],
+        "bsdf_linked": [
+          "Base Color",
+          "Normal"
+        ]
+      },
+      "png": "/content/v20_renders/s24_tr_fircali_celik.png",
+      "code": "import bpy\n\nmat = bpy.data.materials.new(name='BrushedMetal_53')\nmat.use_nodes = True\nnt = mat.node_tree\nnodes = nt.nodes\nlinks = nt.links\nbsdf = nodes.get('Principled BSDF')\n\ntc = nodes.new('ShaderNodeTexCoord')\nnoise = nodes.new('ShaderNodeTexNoise')\nnoise.inputs['Scale'].default_value = 10.4\nnoise.inputs['Detail'].default_value = 11.0\n\nramp = nodes.new('ShaderNodeValToRGB')\nramp.color_ramp.elements[0].position = 0.0\nramp.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)\nramp.color_ramp.elements[1].position = 0.10\nramp.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)\n\nmix_c = nodes.new('ShaderNodeMix')\nmix_c.data_type = 'RGBA'\nmix_c.inputs[6].default_value = (0.04, 0.04, 0.05, 1.0)\nmix_c.inputs[7].default_value = (0.82, 0.83, 0.84, 1.0)\n\nbump = nodes.new('ShaderNodeBump')\nbump.inputs['Strength'].default_value = 0.28\nbump.inputs['Distance'].default_value = 0.008\n\nlinks.new(tc.outputs['Object'], noise.inputs['Vector'])\nlinks.new(noise.outputs['Fac'], ramp.inputs['Fac'])\nlinks.new(ramp.outputs['Color'], mix_c.inputs[0])\nlinks.new(mix_c.outputs[2], bsdf.inputs['Base Color'])\nlinks.new(ramp.outputs['Color'], bump.inputs['Height'])\nlinks.new(bump.outputs['Normal'], bsdf.inputs['Normal'])\nbsdf.inputs['Metallic'].default_value = 1.0\nbsdf.inputs['Roughness'].default_value = 0.32\nobj = bpy.context.active_object\nif obj is None or obj.type != 'MESH':\n    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=1.0)\n    obj = bpy.context.active_object\nif len(obj.data.materials) == 0:\n    obj.data.materials.append(mat)\nelse:\n    obj.data.materials[0] = mat"
+    }
+  ]
+}
