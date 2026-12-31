@@ -8,7 +8,7 @@ Generates executable **Blender 5.3.1 procedural PBR shader scripts** (`bpy.data.
 
 | Artifact | Format | Precision | Notes |
 | :--- | :--- | :---: | :--- |
-| **Hugging Face Repo** | Model + LoRA + GGUF | `16-bit`, `Q4_K_M`, `Q2_K` | *Upload link pending* |
+| [**Hugging Face Repo**](https://huggingface.co/erdemkoc1/BlendAI-4B-Shader) | Model + LoRA + GGUF | `16-bit`, `Q4_K_M`, `Q2_K` | `erdemkoc1/BlendAI-4B-Shader` |
 | [`blendai_shader_addon.py`](blendai_shader_addon.py) | Blender Add-on | — | N-Panel UI for Ollama / vLLM / LM Studio |
 
 ## Benchmark
